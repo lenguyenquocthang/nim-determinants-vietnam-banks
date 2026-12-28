@@ -2,7 +2,7 @@
 
 Panel study of the net interest margin (NIM) of **27 listed Vietnamese joint-stock commercial banks over 2013–2023 (297 bank-years, balanced)**, including the COVID-19 period. Part of my [quant portfolio](https://github.com/lenguyenquocthang/quant-portfolio); a related study is [nim-determinants-vietnam-banks-2018-2023](https://github.com/lenguyenquocthang/nim-determinants-vietnam-banks-2018-2023).
 
-**Pages:** [Landing](https://lenguyenquocthang.github.io/nim-determinants-vietnam-banks/) · [Scroll presentation](https://lenguyenquocthang.github.io/nim-determinants-vietnam-banks/presentation/) · [Research report](https://lenguyenquocthang.github.io/nim-determinants-vietnam-banks/report/)
+**Pages:** [Landing](https://lenguyenquocthang.github.io/nim-determinants-vietnam-banks/) · [Presentation](https://lenguyenquocthang.github.io/nim-determinants-vietnam-banks/presentation/) · [Research report](https://lenguyenquocthang.github.io/nim-determinants-vietnam-banks/report/)
 
 ## Specification
 
@@ -43,7 +43,7 @@ The main model is the fixed-effects model (FEM) with bank-clustered standard err
 
 | Path | Content |
 |---|---|
-| `presentation/` | Scroll presentation (VI/EN, light/dark) |
+| `presentation/` | Presentation (Vietnamese/English) |
 | `report/` | Research report (VI/EN) |
 | `data/` | Balanced panel of 27 banks × 11 years |
 | `code/` | Python code, results (JSON) and figures |
