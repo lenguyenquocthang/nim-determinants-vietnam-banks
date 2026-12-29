@@ -81,7 +81,12 @@ body{margin:0;color:var(--ink);background:var(--bg);font:16px/1.62 "Helvetica Ne
 #refs{z-index:9!important;background:var(--bg);width:auto!important;margin:0!important;max-width:none;min-height:100vh;padding:72px max(24px,8vw) 140px;border-top:6px solid var(--ink)}#refs ol{max-width:900px}.t .b2{font-weight:800}.t table.tbl{background:transparent}
 </style><style id="guard">
 @media(min-width:901px){html body .step{opacity:0;visibility:hidden;transform:none;transition:opacity .14s linear,visibility 0s .14s}html body .step.on{opacity:1;visibility:visible;transition:opacity .32s ease .4s,visibility 0s .4s}}
-.step h1{font-size:clamp(30px,3vw,46px);line-height:1.08;letter-spacing:-.03em}#clk{display:none}</style></head><body data-ch="0">
+.step h1{font-size:clamp(30px,3vw,46px);line-height:1.08;letter-spacing:-.03em}#clk{display:none}</style><style id="layout-guard">html body .t .md{line-height:1.3}html body .t .big{line-height:1.16}</style><style id="layout-guard">@media(min-width:1500px){html body .t .sm,html body .t.sm{font-size:13px}html body .t .cap,html body .t.cap{font-size:11px}}</style><style id="layout-guard">h1,h2,h3{text-wrap:balance}p,li{text-wrap:pretty}html body .nw{display:inline;white-space:nowrap;margin:0;padding:0;border:0;background:none;font:inherit;color:inherit}
+html body #refs{position:relative;z-index:12;box-sizing:border-box;width:auto;max-width:none;min-height:100vh;margin:0;padding:calc(var(--hh) + 48px) max(24px,7vw) 80px;background:var(--bg)}
+html body #refs ol{max-width:none}html body #refs a{white-space:nowrap}
+@media(min-width:1000px){html body #refs ol{columns:2;column-gap:clamp(44px,5vw,100px)}html body #refs li{break-inside:avoid;margin:0 0 10px;line-height:1.55}}
+body.inrefs :is(#stage,.stage,#pan,#ov,#dots,#ctl){opacity:0!important;pointer-events:none!important;transition:opacity .35s!important}
+html body #refs li{color:var(--ink);opacity:.86}html body #refs h2{margin:0 0 20px}</style><style id="layout-guard">html body h1,html body h2{line-height:1.19!important}</style></head><body data-ch="0">
 <header id="top"><div class="brand"><i></i><span>NIM · 2013–2023</span></div><nav id="nav"></nav><div class="tg"><span id="clk">2013</span><button id="lg" title="VI/EN">EN</button><button id="th" title="Sáng/Tối · Light/Dark">◐</button></div><div id="prog"></div></header>
 <div id="pan"></div><canvas id="dots"></canvas><div id="ov"><div class="ctl" id="ctl"></div><div class="lbl" id="lbl"></div></div>
 <main><div id="col"></div><section id="refs"></section></main>
@@ -215,7 +220,7 @@ const heatCss=()=>'linear-gradient(90deg,'+[0,.25,.5,.75,1].map(t=>'rgb('+heat(t
 const NIMV=PS.map(p=>p.nim),NMEAN=mean(NIMV);
 /* ---- bìa: ma trận 27 × 11, nhịp sóng quét qua các năm ---- */
 SC.hero={ctl:()=>'',calc(st,R){
-  const T=newT(),mob=MOB(R),top=mob?100:116,lx=mob?28:42;
+  const T=newT(),mob=MOB(R),top=mob?104:140,lx=mob?28:42;
   const m=matrix(T,lx,top,R.w-lx-M,R.h-top-M);T.rgb=PS.map(p=>hn(p.nim));T.wave=1;T.drift=.3;
   const hd=lab(M,M-2,'<span class="big c1" data-n="'+NMEAN+'" data-d="2" data-s="%">0</span><br><span class="cap">'+(st.end?L('NIM trung bình · 297 quan sát','mean NIM · 297 observations'):L('NIM trung bình · 27 ngân hàng × 11 năm','mean NIM · 27 banks × 11 years'))+'</span>',{a:'l',v:'t',d:200});
   const lg=mob?'':lab(R.w-M,M+4,'<div style="width:'+(mob?110:170)+'px;height:9px;background:'+heatCss()+';margin-left:auto"></div><span class="cap">'+L('phân vị thấp → cao','low → high quantile')+'</span>',{a:'r',v:'t',d:300});
@@ -281,7 +286,7 @@ const CLU={
  limits:[['Quy mô mẫu','Sample size','27 ngân hàng TMCP niêm yết, 11 năm, dữ liệu năm','27 listed joint-stock banks, 11 annual observations'],['Biến vĩ mô','Macro variables','Chỉ có 11 giá trị; chưa có biến lãi suất chính sách','Only 11 values; no policy-rate variable'],['Biến COVID','COVID dummy','Không tách được đại dịch khỏi các yếu tố khác cùng giai đoạn','Cannot separate the pandemic from other events of the period'],['Nợ xấu','Non-performing loans','Hệ số từ −0,08 đến −0,05 khi lần lượt loại từng ngân hàng','Coefficient from −0.08 to −0.05 when banks are dropped in turn']],
  next:[['Mô hình bảng động','Dynamic panel','Đưa NIM năm trước vào mô hình, hiệu chỉnh chệch Nickell','Include lagged NIM with a Nickell-bias correction'],['Dữ liệu quý','Quarterly data','Tăng số thời điểm để ước lượng biến vĩ mô','More periods to estimate macro effects'],['Biến lãi suất','Interest-rate variables','Lãi suất điều hành, chênh lệch cho vay – huy động','Policy rate, lending–deposit spread'],['Đặc điểm ngân hàng','Bank characteristics','Cơ cấu thu nhập, tỷ lệ CASA, nhóm sở hữu','Income mix, CASA ratio, ownership group']]};
 SC.clusters={ctl:()=>'',calc(st,R){
-  const T=newT(),a=CLU[st.set],n=a.length,mob=MOB(R),nc=!mob&&n>=5?2:1,nr=Math.ceil(n/nc),top=14,rh=(R.h-top-M)/nr,cw=(R.w-2*M)/nc;const cr=Math.min(rh*.4,mob?34:50),cols=[0,1,5,2,4,3];let h='',s='';
+  const T=newT(),a=CLU[st.set],n=a.length,mob=MOB(R),nc=!mob&&n>=4?2:1,nr=Math.ceil(n/nc),top=14,rh=(R.h-top-M)/nr,cw=(R.w-2*M)/nc;const cr=Math.min(rh*.4,mob?34:n===4?62:50),cols=[0,1,5,2,4,3];let h='',s='';
   a.forEach((_,k)=>{const lst=[];for(let i=k;i<N;i+=n)lst.push(i);const c=k%nc,r=Math.floor(k/nc),x=M+c*cw,cy=top+(r+.5)*rh;fillBox(T,lst,x,cy-cr,2*cr,2*cr,{anchor:'center',cap:12});lst.forEach(i=>T.c[i]=cols[k%6]);
     if(c===0)s+=ln(M,top+(r+1)*rh,R.w-M,top+(r+1)*rh,'ax');
     h+=lab(x+2*cr+14,cy,'<span class="cap c'+cols[k%6]+'">'+String(k+1).padStart(2,'0')+'</span><br><b class="md">'+L(a[k][0],a[k][1])+'</b><br><span class="mut sm">'+L(a[k][2],a[k][3])+'</span>',{a:'l',w:cw-2*cr-26,d:200+k*110})});
@@ -436,7 +441,7 @@ calc(st,R){const m=st.m||'po',r=bars(st,R,{m,lim:7,thr:true});let h=r.h+lab(M,14
 SC.rank={ctl:()=>'',calc(st,R){const r=bars(st,R,{m:'fe',lim:.36,sort:true,beta:true});
   const h=r.h+lab(M,14,'<span class="cap" style="text-transform:none">'+L('Hệ số chuẩn hóa: β* = β · σ<sub>x</sub> / σ<sub>NIM</sub> (FEM)','Standardised coefficient: β* = β · σ<sub>x</sub> / σ<sub>NIM</sub> (FEM)')+'</span>',{a:'l',v:'t',w:R.w-2*M});return{T:r.T,h,s:r.s}}};
 /* ---- các kiểm định: p-value trên thang log ---- */
-SC.tests={ctl:()=>'',calc(st,R){const T=newT(),mob=MOB(R),pl=mob?24:30,pt=70,pb=mob?66:70,W=R.w-pl-M-4,H=R.h-pt-pb,rh=H/5;let h='',s='';
+SC.tests={ctl:()=>'',calc(st,R){const T=newT(),mob=MOB(R),pl=mob?24:30,pt=70,pb=mob?70:92,W=R.w-pl-M-4,H=R.h-pt-pb,rh=H/5;let h='',s='';
   const tt=[['F',L('Pooled OLS và FEM · kiểm định F','Pooled OLS vs FEM · F-test'),L('Bác bỏ Pooled OLS','Rejects pooled OLS'),1e-4],['BP',L('Pooled OLS và REM · Breusch–Pagan','Pooled OLS vs REM · Breusch–Pagan'),L('Bác bỏ Pooled OLS','Rejects pooled OLS'),1e-4],['H',L('FEM và REM · Hausman','FEM vs REM · Hausman'),L('Không bác bỏ REM','REM not rejected'),.2349],['W',L('Phương sai sai số · Wald sửa đổi','Error variance · modified Wald'),L('Có phương sai thay đổi','Heteroskedastic'),1e-4],['Wd',L('Tự tương quan · Wooldridge','Autocorrelation · Wooldridge'),L('Có tự tương quan bậc 1','First-order autocorrelation'),.0009]];
   const X_=p=>pl+(Math.log10(Math.max(p,1e-4))+4)/4*W;
   tt.forEach(([a,n,c,p],j)=>{const cy=pt+(j+.5)*rh,w=Math.max(X_(p)-pl,5),sig=p<.05;T.x[j*3]=pl+w/2;T.y[j*3]=cy;T.r[j*3]=w/2;T.rh[j*3]=Math.min(rh*.28,12);T.c[j*3]=sig?1:5;T.a[j*3]=.96;
@@ -451,21 +456,21 @@ SC.tests={ctl:()=>'',calc(st,R){const T=newT(),mob=MOB(R),pl=mob?24:30,pt=70,pb=
 const WHY={car:['Bằng chứng trước đây trái chiều','Earlier evidence is mixed'],cap:['Vốn chủ làm giảm chi phí lãi','Equity lowers interest cost'],ldr:['Nhiều khoản vay hơn, thu lãi cao hơn','More loans, more interest income'],npl:['Nợ xấu ngừng ghi nhận lãi','Bad loans stop accruing interest'],er:['Mất giá làm tăng rủi ro và chi phí vốn','Depreciation raises risk and funding cost'],inf:['Tùy mức điều chỉnh lãi suất','Depends on how rates adjust'],gdp:['Cầu tín dụng tăng, cạnh tranh cũng tăng','More credit demand, more competition'],cov:['Rủi ro tín dụng tăng, lãi suất giảm','Higher credit risk, lower rates']};
 const HYP=[['car','±','n'],['cap','+','+'],['ldr','+','+'],['npl','−','−'],['er','−','n'],['inf','±','n'],['gdp','±','+'],['cov','−','+']];
 function hypScene(R,res){const T=newT(),mob=MOB(R),top=54,rh=(R.h-top-M-8)/8,cs=Math.min(rh*.7,mob?22:30);let h='',s='',used=[];
-  HYP.forEach(([k,e,f],j)=>{const cy=top+(j+.5)*rh,x1=mob?116:132,x2=x1+cs*3.1;
+  HYP.forEach(([k,e,f],j)=>{const cy=top+(j+.5)*rh,x1=mob?122:Math.max(150,R.w*(res?.29:.22)),x2=mob?x1+cs*3.1:R.w*.45;
     const put=(i,sign,x)=>{used.push(i);T.x[i]=x;T.y[i]=cy;T.r[i]=cs/2;T.rh[i]=cs/2;T.c[i]=SIGN[sign];T.a[i]=sign==='n'?.55:.96};put(j*3,e,x1);if(res)put(j*3+1,f,x2);
     h+=lab(M,cy,'<span class="cap c3">H'+(j+1)+'</span> <b class="md">'+VARS[k].a+'</b>',{a:'l',d:120+j*60});
-    if(!res)h+=lab(x1+cs/2+12,cy,'<b class="sm">'+L(SIGNL[e][0],SIGNL[e][1])+'</b><br><span class="sm mut">'+L(WHY[k][0],WHY[k][1])+'</span>',{a:'l',w:R.w-x1-cs/2-M-14,d:250+j*60});
+    if(!res)h+=lab(x1+cs/2+12,cy,'<b class="sm">'+L(SIGNL[e][0],SIGNL[e][1])+'</b>'+(mob?'<br><span class="sm mut">'+L(WHY[k][0],WHY[k][1])+'</span>':''),{a:'l',w:mob?R.w-x1-cs/2-M-14:R.w*.52-x1-cs/2-20,d:250+j*60})+(mob?'':lab(R.w*.52,cy,'<span class="sm">'+L(WHY[k][0],WHY[k][1])+'</span>',{a:'l',w:R.w*.48-M-8,d:300+j*60}));
     else{const ok=k==='cov'?false:(f==='n'?null:(e===f||e==='±'));const t=k==='cov'?L('Không được ủng hộ: dấu dương','Not supported: positive sign'):f==='n'?(e==='±'?L('Không có ý nghĩa thống kê','Not statistically significant'):L('Không có ý nghĩa thống kê','Not statistically significant')):L('Được ủng hộ','Supported');
-      h+=lab(x2+cs/2+10,cy,'<b class="sm" style="color:var(--'+(ok===true?'c5':ok==='v'?'c2':ok===false?'c1':'c3')+')">'+(ok===true?'✓ ':ok==='v'?'† ':ok===false?'✗ ':'– ')+'</b><span>'+t+'</span>',{a:'l',w:R.w-x2-cs/2-M-12,d:300+j*60})}
+      h+=lab(mob?x2+cs/2+10:R.w*.58,cy,'<b class="sm" style="color:var(--'+(ok===true?'c5':ok==='v'?'c2':ok===false?'c1':'c3')+')">'+(ok===true?'✓ ':ok==='v'?'† ':ok===false?'✗ ':'– ')+'</b><span>'+t+'</span>',{a:'l',w:mob?R.w-x2-cs/2-M-12:R.w*.42-M-8,d:300+j*60})}
     s+=ln(M,top+(j+1)*rh,R.w-M,top+(j+1)*rh,'ax')});
-  h+=lab(mob?116:132,top-8,'<span class="cap">'+L('Kỳ vọng','Expected')+'</span>',{v:'b'});if(res)h+=lab((mob?116:132)+cs*3.1,top-8,'<span class="cap">'+L('Kết quả','Result')+'</span>',{v:'b'});
+  if(!mob&&!res)h+=lab(R.w*.52,top-8,'<span class="cap">'+L('Lập luận','Rationale')+'</span>',{a:'l',v:'b'});if(!mob&&res)h+=lab(R.w*.58,top-8,'<span class="cap">'+L('Kết luận','Conclusion')+'</span>',{a:'l',v:'b'});h+=lab(mob?122:Math.max(150,R.w*(res?.29:.22)),top-8,'<span class="cap">'+L('Kỳ vọng','Expected')+'</span>',{v:'b'});if(res)h+=lab(mob?122+cs*3.1:R.w*.45,top-8,'<span class="cap">'+L('Kết quả','Result')+'</span>',{v:'b'});
   if(!mob)h+=lab(R.w-M,14,'<span class="sm">'+sw(0)+L('dương','positive')+' &nbsp;'+sw(1)+L('âm','negative')+' &nbsp;'+sw(2)+L('hai phía','two-sided')+(res?' &nbsp;'+sw(3)+L('không có ý nghĩa','not significant'):'')+'</span>',{a:'r',v:'t'});
   dust(T,used,R);return{T,h,s}}
 SC.hyp={ctl:()=>'',calc:(st,R)=>hypScene(R,false)};
 SC.verdict={ctl:()=>'',calc:(st,R)=>hypScene(R,true)};
 /* ---- tổng quan tài liệu: cỡ mẫu ---- */
 SC.lit={ctl:()=>'',calc(st,R){const T=newT(),mob=MOB(R),top=64,H=R.h-top-(mob?70:60);const g=[[],[],[]],sz=[18,25,27];let k=0;g.forEach((l,j)=>{for(let q=0;q<sz[j];q++)l.push(k++)});
-  const lw=mob?96:150,f=fillRows(T,g,M,top,R.w-2*M,H,lw,{maxS:26});g.forEach((l,j)=>l.forEach(i=>T.c[i]=[0,2,1][j]));const used=g.flat();dust(T,used,R);
+  const lw=mob?96:150,f=fillRows(T,g,M,top,R.w-2*M,H,lw,{maxS:mob?26:Math.min(40,(R.w-2*M-lw)/27-.01)});g.forEach((l,j)=>l.forEach(i=>T.c[i]=[0,2,1][j]));const used=g.flat();dust(T,used,R);
   const nm=[['Obeid (2024)','Ả Rập · 2015–2020','Arab region · 2015–2020','18'],[L('Đan và cs. (2023)','Đan et al. (2023)'),'Việt Nam · 2012–2021','Vietnam · 2012–2021','25'],[L('Nghiên cứu này','This study'),'Việt Nam · 2013–2023','Vietnam · 2013–2023','27']];
   let h=lab(M,16,'<span class="cap">'+L('mỗi ô = một ngân hàng trong mẫu','each cell = one bank in the sample')+'</span>',{a:'l',v:'t',w:R.w-2*M});
   f.rows.forEach((r,j)=>{h+=lab(M,r.cy,'<b class="md c'+[0,2,1][j]+'">'+nm[j][0]+'</b><br><span class="sm mut">'+L(nm[j][1],nm[j][2])+'</span><br><b class="sm">'+nm[j][3]+' '+L('ngân hàng','banks')+'</b>',{a:'l',w:lw-8,d:150+j*120})});
@@ -693,4 +698,13 @@ readPal();size();geom();renderCol();requestAnimationFrame(frame);show(0);onScrol
 window.__SL={STEPS,ST,show:i=>{$$('.step',colEl)[i].scrollIntoView({block:'center'})},get cur(){return cur},get rect(){return rect}};
 })();
 </script><script id="homelink">(function(){var b=document.querySelector('header .brand,.bar .brand');if(!b)return;function go(e){if(e.type==='keydown'&&e.key!=='Enter')return;e.preventDefault();location.href='../index.html'}
-b.style.cursor='pointer';b.setAttribute('title','Trang tổng quan · Overview');if(b.tagName==='A')b.setAttribute('href','../index.html');else{b.setAttribute('role','link');b.tabIndex=0;b.addEventListener('keydown',go)}b.addEventListener('click',go)})()</script></body></html>
+b.style.cursor='pointer';b.setAttribute('title','Trang tổng quan · Overview');if(b.tagName==='A')b.setAttribute('href','../index.html');else{b.setAttribute('role','link');b.tabIndex=0;b.addEventListener('keydown',go)}b.addEventListener('click',go)})()</script><script id="layout-guard-js">(function(){var r=document.getElementById('refs');if(!r)return;var s=[].slice.call(document.querySelectorAll('#stage,.stage,#pan')).filter(function(e){return getComputedStyle(e).position==='fixed'})[0];function f(){var b=s?s.getBoundingClientRect():null,y=b&&b.height>40?b.bottom-innerHeight*.06:innerHeight*.66;document.body.classList.toggle('inrefs',r.getBoundingClientRect().top<y)}addEventListener('scroll',f,{passive:true});addEventListener('resize',f);f()})();
+window.__nw=function(root){
+ var T=/COVID-19|\d+\s×\s\d+(?:\s=\s\d+(?:\s(?:quan sát|observations))?)?|\d+–\d+|S&P 500|VN-Index|Student-t|p-value|[A-Z]{2,}-[A-Z]{2,}|Rot-[A-Z]\w+|(?<![\p{L}\d])[pt](?:\s?bootstrap)?\s?[=<>≥≤]\s?[−-]?\d[\d.,]*\d|(?<![\p{L}])(?:Bảng|Hình|Phần|Chương|Table|Figure|Section)\s\d+|\d[\d.,]*%?\s(?:tuần|phiên|năm|điểm|ngày|lần|quý|tháng|đồng|USD|cent|biến|dòng|hồ sơ|ngân hàng|thị trường|quan sát|weeks?|sessions?|years?|days?|times|months?|points?|banks?|markets?|observations?)(?![\p{L}])/gu;
+ root=root||document;var L=[];
+ root.querySelectorAll('p,li,h1,h2,h3,h4,td,th,dd,dt,figcaption,div>span,.stat span,.ez,.q,.sum').forEach(function(e){if(e.closest('svg,.katex,header,nav,button,.stage,#ov,#lbl'))return;
+  var w=document.createTreeWalker(e,NodeFilter.SHOW_TEXT),t;while(t=w.nextNode()){if(t.parentElement.closest('.nw,.katex,script,style,code,sub,sup'))continue;T.lastIndex=0;if(T.test(t.data)&&!/\$/.test(t.data))L.push(t)}});
+ L=[...new Set(L)];L.forEach(function(t){var f=document.createDocumentFragment(),i=0,m;T.lastIndex=0;while(m=T.exec(t.data)){if(m.index>i)f.append(t.data.slice(i,m.index));var s=document.createElement('span');s.className='nw';s.textContent=m[0];f.append(s);i=m.index+m[0].length}if(i<t.data.length)f.append(t.data.slice(i));t.replaceWith(f)})};
+(function(){var k;function go(){clearTimeout(k);k=setTimeout(function(){window.__nw()},120)}go();addEventListener('load',go);new MutationObserver(go).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+document.addEventListener('click',go)})();
+</script></body></html>
